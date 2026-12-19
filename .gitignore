@@ -1,0 +1,71 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# .gitignore de Atlasweb
+# Regla general: si no es código fuente, configuración del proyecto o un recurso
+# público de la web, no se sube. El Guardián del CI falla si algo de esta lista
+# acaba versionado (tools/guard.mjs).
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Dependencias ─────────────────────────────────────────────────────────────
+node_modules/
+.pnpm-store/
+package-lock.json
+yarn.lock
+bun.lockb
+bun.lock
+
+# ── Builds e informes ────────────────────────────────────────────────────────
+dist/
+.cache/
+.lighthouseci/
+.playwright-mcp/
+playwright-report/
+test-results/
+blob-report/
+coverage/
+
+# ── Secretos y credenciales (NUNCA se suben) ─────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.gpg
+*.asc
+id_rsa*
+id_ed25519*
+*.ppk
+.npmrc
+.netrc
+credentials*.json
+secrets*.json
+service-account*.json
+
+# ── Datos, volcados y logs ───────────────────────────────────────────────────
+*.sql
+*.sqlite
+*.db
+*.bak
+*.tmp
+*.swp
+*~
+*.log
+
+# ── Agentes de IA y editores ─────────────────────────────────────────────────
+.claude/
+CLAUDE.local.md
+.codex/
+.cursor/
+.aider*
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# ── Sistema operativo ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
