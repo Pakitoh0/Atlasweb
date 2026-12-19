@@ -10,6 +10,7 @@ const KB = 1024;
 const BUDGET = {
   htmlPage: 60, // cada página HTML (lleva su CSS y JS dentro)
   image: 200, // cada imagen
+  font: 60, // cada fuente
   total: 800, // todo el sitio
 };
 
@@ -32,6 +33,8 @@ const images = [".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif"];
 for (const f of files) {
   if (f.ext === ".html" && f.kb > BUDGET.htmlPage)
     errors.push(`página ${f.path}: ${fmt(f.kb)} > ${BUDGET.htmlPage} KB`);
+  if (f.ext === ".woff2" && f.kb > BUDGET.font)
+    errors.push(`fuente ${f.path}: ${fmt(f.kb)} > ${BUDGET.font} KB`);
   if (images.includes(f.ext) && f.kb > BUDGET.image)
     errors.push(`imagen ${f.path}: ${fmt(f.kb)} > ${BUDGET.image} KB`);
 }
@@ -45,6 +48,7 @@ console.log(
   [
     `HTML mayor    ${fmt(biggest([".html"])).padStart(9)} / ${BUDGET.htmlPage} KB`,
     `imagen mayor  ${fmt(biggest(images)).padStart(9)} / ${BUDGET.image} KB`,
+    `fuente mayor  ${fmt(biggest([".woff2"])).padStart(9)} / ${BUDGET.font} KB`,
     `total         ${fmt(total).padStart(9)} / ${BUDGET.total} KB`,
   ].join("\n"),
 );

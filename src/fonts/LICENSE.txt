@@ -1,0 +1,8 @@
+Fuentes incluidas en la web (subconjunto latino, woff2), todas con licencia SIL Open Font License 1.1:
+
+- Manrope · Copyright 2018 The Manrope Project Authors (https://github.com/sharanda/manrope)
+- Inter · Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+- Caveat · Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+
+Texto completo de la licencia: https://openfontlicense.org/open-font-license-official-text/
+Ficheros obtenidos de los paquetes @fontsource/manrope, @fontsource/inter y @fontsource/caveat.

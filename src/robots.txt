@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://pakitoh0.github.io/Atlasweb/sitemap.xml

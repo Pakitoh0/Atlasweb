@@ -29,15 +29,74 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=Caveat:wght@600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="fonts/manrope-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/inter-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <style>
+      @font-face {
+        font-family: Manrope;
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("fonts/manrope-latin-500-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Manrope;
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("fonts/manrope-latin-700-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Manrope;
+        font-style: normal;
+        font-weight: 800;
+        font-display: swap;
+        src: url("fonts/manrope-latin-800-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Inter;
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("fonts/inter-latin-400-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Inter;
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("fonts/inter-latin-500-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Inter;
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url("fonts/inter-latin-600-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Caveat;
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("fonts/caveat-latin-700-normal.woff2") format("woff2");
+      }
+
       :root {
         color-scheme: light dark;
         --bg: light-dark(#ffffff, #0c1222);
@@ -206,7 +265,7 @@
       }
       .hero p {
         font-size: 18px;
-        color: #dfe7ff;
+        color: #fff;
       }
       .hero .btn {
         background: #fff;
@@ -874,7 +933,7 @@
         margin: 0;
       }
       .dl p {
-        color: #dfe7ff;
+        color: #fff;
         margin: 6px 0 0;
       }
       .dl .btn {
