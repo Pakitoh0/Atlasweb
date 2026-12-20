@@ -48,7 +48,7 @@ publica nada y GitHub Pages sigue sirviendo la última versión buena.
 | Calidad      | Formato con Prettier                                                                          |
 | Workflows    | actionlint y zizmor                                                                           |
 | Secretos     | gitleaks en todo el historial                                                                 |
-| Dependencias | `pnpm audit` y revisión de dependencias nuevas en los PR                                      |
+| Dependencias | Lockfile congelado y `pnpm audit`                                                             |
 | CodeQL       | Análisis estático de JavaScript, TypeScript y Actions                                         |
 | Build        | Enlaces internos, HTML válido y presupuesto de peso                                           |
 | Lighthouse   | Rendimiento, buenas prácticas y SEO por encima de 90, accesibilidad por encima de 95          |

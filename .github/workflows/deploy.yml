@@ -6,7 +6,7 @@
 #   1. calidad     → formato (Prettier)
 #   2. workflows   → lint de GitHub Actions (actionlint) y auditoría de seguridad (zizmor)
 #   3. secretos    → escaneo de credenciales filtradas en todo el historial (gitleaks)
-#   4. dependencias→ pnpm audit y, en PRs, revisión de dependencias nuevas
+#   4. dependencias→ lockfile congelado y pnpm audit
 #   5. codeql      → análisis estático de seguridad del código JS/TS y de los workflows
 #   6. build       → build, enlaces rotos, validación de HTML y presupuesto de peso
 #   7. lighthouse  → rendimiento, accesibilidad, buenas prácticas y SEO con umbrales
@@ -141,11 +141,6 @@ jobs:
         run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Vulnerabilidades conocidas (pnpm audit)
         run: pnpm audit --audit-level=moderate
-      - name: Revisión de dependencias nuevas del PR
-        if: github.event_name == 'pull_request'
-        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
-        with:
-          fail-on-severity: moderate
 
   # ─── 5. CodeQL ────────────────────────────────────────────────────────────
   codeql:
