@@ -1,0 +1,1831 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AtlasNotes · Apuntes a mano para tablets Android</title>
+    <meta
+      name="description"
+      content="AtlasNotes es una app de notas a mano para tablets Android con lápiz: cuadernos, pizarras infinitas y PDF. Sin cuenta, sin nube y sin permiso de Internet. Gratis y de código abierto."
+    />
+    <meta name="theme-color" content="#2f66dc" />
+    <link rel="canonical" href="https://pakitoh0.github.io/Atlasweb/" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="AtlasNotes · Apuntes a mano para tablets Android"
+    />
+    <meta
+      property="og:description"
+      content="Cuadernos, pizarras infinitas y PDF para tablets Android con lápiz. Sin cuenta, sin nube y sin permiso de Internet."
+    />
+    <meta property="og:url" content="https://pakitoh0.github.io/Atlasweb/" />
+    <meta
+      property="og:image"
+      content="https://pakitoh0.github.io/Atlasweb/og.png"
+    />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link
+      rel="preload"
+      href="fonts/manrope-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/inter-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      @font-face {
+        font-family: Manrope;
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("fonts/manrope-latin-500-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Manrope;
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("fonts/manrope-latin-700-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Manrope;
+        font-style: normal;
+        font-weight: 800;
+        font-display: swap;
+        src: url("fonts/manrope-latin-800-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Inter;
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("fonts/inter-latin-400-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Inter;
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("fonts/inter-latin-500-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Inter;
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url("fonts/inter-latin-600-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Caveat;
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("fonts/caveat-latin-700-normal.woff2") format("woff2");
+      }
+
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#ffffff, #0c1222);
+        --ink: light-dark(#10162b, #e9edf7);
+        --dim: light-dark(#4a5470, #a3adc6);
+        --blue: #2f66dc;
+        --blue2: light-dark(#e8efff, #16234a);
+        --hi: #ffd84a;
+        --line: light-dark(#e3e8f2, #222c47);
+        --card: light-dark(#f5f7fc, #121a30);
+        --paper: #fdfdfb;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 72px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 Inter,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Manrope, Inter, sans-serif;
+        line-height: 1.08;
+        margin: 0 0 0.5em;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        font-size: clamp(30px, 4vw, 46px);
+      }
+      h3 {
+        font-size: 19px;
+      }
+      p {
+        margin: 0 0 1em;
+        max-width: 62ch;
+      }
+      a {
+        color: inherit;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      .band {
+        padding-block: clamp(48px, 7vw, 104px);
+        padding-inline: max(5vw, 16px);
+      }
+      .in {
+        max-width: 1240px;
+        margin: 0 auto;
+      }
+
+      /* nav */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: color-mix(in srgb, var(--bg) 86%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      nav .in {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 12px max(5vw, 16px);
+        max-width: none;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font:
+          800 20px Manrope,
+          sans-serif;
+        text-decoration: none;
+      }
+      .logo svg {
+        width: 34px;
+        height: 34px;
+      }
+      nav .links {
+        display: flex;
+        gap: 22px;
+        margin-left: auto;
+        font-size: 15px;
+        color: var(--dim);
+      }
+      nav .links a {
+        text-decoration: none;
+      }
+      nav .links a:hover {
+        color: var(--ink);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 20px;
+        border-radius: 12px;
+        background: var(--blue);
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px -8px var(--blue);
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .btn:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--hi);
+        outline-offset: 3px;
+      }
+      @media (max-width: 760px) {
+        nav .links {
+          display: none;
+        }
+        nav .btn {
+          margin-left: auto;
+        }
+      }
+
+      /* hero */
+      .hero {
+        background: var(--blue);
+        color: #fff;
+        overflow: hidden;
+        position: relative;
+      }
+      .hero .in {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: clamp(24px, 4vw, 64px);
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: clamp(38px, 5.4vw, 64px);
+      }
+      .hero p {
+        font-size: 18px;
+        color: #fff;
+      }
+      .hero .btn {
+        background: #fff;
+        color: var(--blue);
+      }
+      .hero .btn.ghost {
+        background: transparent;
+        color: #fff;
+        border-color: #ffffff66;
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .meta {
+        margin-top: 18px;
+        font-size: 14px;
+        color: #e6edff;
+      }
+      .mark {
+        background: linear-gradient(transparent 84%, #ffd84a 84%);
+        background-size: 0 100%;
+        background-repeat: no-repeat;
+        animation: mark 1.2s 0.6s ease-out forwards;
+        color: #fff;
+      }
+      @keyframes mark {
+        to {
+          background-size: 100% 100%;
+        }
+      }
+      .dots {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(#ffffff2a 1.4px, transparent 1.6px);
+        background-size: 26px 26px;
+        animation: drift 30s linear infinite;
+        pointer-events: none;
+      }
+      @keyframes drift {
+        to {
+          background-position: 260px 130px;
+        }
+      }
+      @media (max-width: 860px) {
+        .hero .in {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* tablet */
+      .tab {
+        position: relative;
+        aspect-ratio: 16/10.4;
+        background: #1b2030;
+        border-radius: 28px;
+        padding: 16px;
+        box-shadow:
+          0 40px 80px -30px #0a1640,
+          0 0 0 2px #ffffff22 inset;
+        transform: rotate(-2deg);
+        animation: float 7s ease-in-out infinite;
+      }
+      @keyframes float {
+        50% {
+          transform: rotate(-1deg) translateY(-10px);
+        }
+      }
+      .scr {
+        height: 100%;
+        background: var(--paper);
+        border-radius: 14px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .bar {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        padding: 8px 12px;
+        border-bottom: 1px solid #e6e8ee;
+        background: #fff;
+      }
+      .tool {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        display: grid;
+        place-items: center;
+      }
+      .tool.on {
+        background: #e7edfb;
+      }
+      .sw {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        margin-left: 4px;
+      }
+      .page {
+        flex: 1;
+        position: relative;
+        background: repeating-linear-gradient(
+          #fdfdfb 0 27px,
+          #d9dfea 27px 28px
+        );
+      }
+      .page svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .hand {
+        font-family: Caveat, cursive;
+        font-weight: 700;
+      }
+      .w {
+        animation: write 10s linear infinite;
+      }
+      .w1 {
+        --a: 0%;
+        --b: 16%;
+      }
+      .w2 {
+        --a: 18%;
+        --b: 34%;
+      }
+      .w3 {
+        --a: 36%;
+        --b: 48%;
+      }
+      @keyframes write {
+        0% {
+          width: 0;
+        }
+      }
+      .hl {
+        animation: hl 10s ease-out infinite;
+      }
+      @keyframes hl {
+        0%,
+        50% {
+          transform: scaleX(0);
+        }
+        56%,
+        92% {
+          transform: scaleX(1);
+          opacity: 0.75;
+        }
+        100% {
+          transform: scaleX(1);
+          opacity: 0;
+        }
+      }
+      .fade {
+        animation: fade 10s infinite;
+      }
+      @keyframes fade {
+        0%,
+        92% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      .pen {
+        animation: pen 10s linear infinite;
+        offset-rotate: 0deg;
+      }
+      .chip {
+        position: absolute;
+        background: #10162b;
+        color: #fff;
+        font-size: 13px;
+        padding: 6px 10px;
+        border-radius: 9px;
+        white-space: nowrap;
+        animation: chip 10s infinite;
+        opacity: 0;
+      }
+      @keyframes chip {
+        0%,
+        62% {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        66%,
+        88% {
+          opacity: 1;
+          transform: none;
+        }
+        94%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      /* features */
+      .lead {
+        font-size: 18px;
+        color: var(--dim);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+        gap: 16px;
+        margin-top: 40px;
+      }
+      .f {
+        background: var(--card);
+        border-radius: 18px;
+        padding: 24px;
+        transition:
+          transform 0.25s,
+          background 0.25s;
+      }
+      .f:hover {
+        transform: translateY(-4px);
+        background: var(--blue2);
+      }
+      .f svg {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 14px;
+        stroke: var(--blue);
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .f svg .d {
+        stroke-dasharray: 80;
+        stroke-dashoffset: 0;
+        transition: stroke-dashoffset 0.8s;
+      }
+      .f:hover svg .d {
+        animation: redraw 0.9s ease-out;
+      }
+      @keyframes redraw {
+        from {
+          stroke-dashoffset: 80;
+        }
+      }
+      .f p {
+        color: var(--dim);
+        font-size: 15px;
+        margin: 0;
+      }
+
+      /* canvas */
+      .board {
+        background: #0f1730;
+        color: #fff;
+      }
+      .board .in {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 48px;
+        align-items: center;
+      }
+      .board p {
+        color: #b9c4e4;
+      }
+      .inf {
+        position: relative;
+        aspect-ratio: 4/3;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #fbfbf8;
+        background-image: radial-gradient(#c9d0de 1.3px, transparent 1.5px);
+        background-size: 22px 22px;
+        animation: pan 14s ease-in-out infinite alternate;
+      }
+      @keyframes pan {
+        to {
+          background-position: -220px -110px;
+        }
+      }
+      .inf .world {
+        position: absolute;
+        inset: 0;
+        animation: pan2 14s ease-in-out infinite alternate;
+      }
+      @keyframes pan2 {
+        to {
+          transform: translate(-220px, -110px);
+        }
+      }
+      .note {
+        position: absolute;
+        padding: 12px 14px;
+        border-radius: 6px;
+        font:
+          700 20px/1.1 Caveat,
+          cursive;
+        color: #10162b;
+        box-shadow: 0 6px 14px -6px #0004;
+      }
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px;
+        margin-top: 28px;
+      }
+      .stat b {
+        display: block;
+        font:
+          800 clamp(40px, 5vw, 56px)/1 Manrope,
+          sans-serif;
+        color: var(--hi);
+      }
+      .stat span {
+        font-size: 14px;
+        color: #b9c4e4;
+      }
+      @media (max-width: 860px) {
+        .board .in {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* privacy */
+      .priv .in {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 48px;
+        align-items: center;
+      }
+      .list {
+        list-style: none;
+        padding: 0;
+        margin: 20px 0 0;
+        display: grid;
+        gap: 12px;
+      }
+      .list li {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .list li::before {
+        content: "";
+        flex: none;
+        width: 22px;
+        height: 22px;
+        margin-top: 2px;
+        border-radius: 50%;
+        background: var(--blue)
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E")
+          center/14px no-repeat;
+      }
+      .shield {
+        aspect-ratio: 1;
+        max-width: 340px;
+        margin: auto;
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+      .shield .ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid var(--blue);
+        opacity: 0;
+        animation: ring 4s ease-out infinite;
+      }
+      .shield .ring:nth-child(2) {
+        animation-delay: 1.3s;
+      }
+      .shield .ring:nth-child(3) {
+        animation-delay: 2.6s;
+      }
+      @keyframes ring {
+        0% {
+          transform: scale(0.4);
+          opacity: 0.7;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 0;
+        }
+      }
+      @media (max-width: 860px) {
+        .priv .in {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* gallery */
+      .gal {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 12px;
+        margin-top: 32px;
+      }
+      .gal figure {
+        flex: 0 0 min(86%, 760px);
+        scroll-snap-align: start;
+        margin: 0;
+      }
+      .gal img {
+        border-radius: 16px;
+        border: 1px solid var(--line);
+      }
+      .gal figcaption {
+        font-size: 14px;
+        color: var(--dim);
+        margin-top: 8px;
+      }
+      .galnav {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .galnav button {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 20px;
+        cursor: pointer;
+      }
+
+      /* sync */
+      .sync .in {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 48px;
+        align-items: start;
+      }
+      .rows {
+        display: grid;
+        gap: 10px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+        background: var(--card);
+        border-radius: 16px;
+        padding: 16px 18px;
+      }
+      .row i {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-style: normal;
+        font-weight: 800;
+        font-size: 20px;
+      }
+      .row.si i {
+        background: var(--blue);
+        color: #fff;
+      }
+      .row.no i {
+        background: var(--line);
+        color: var(--dim);
+      }
+      .row.mano i {
+        background: var(--hi);
+        color: #10162b;
+      }
+      .row b {
+        display: block;
+        font-family: Manrope, sans-serif;
+      }
+      .row span {
+        font-size: 15px;
+        color: var(--dim);
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        font-size: 14px;
+        color: var(--dim);
+        margin-top: 20px;
+      }
+      @media (max-width: 860px) {
+        .sync .in {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (min-width: 861px) {
+        .sync .in > div:first-child {
+          position: sticky;
+          top: 96px;
+        }
+      }
+
+      /* tablets */
+      .tabs-t {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 32px;
+        font-size: 15px;
+      }
+      .tabs-t th {
+        text-align: left;
+        font:
+          700 14px Manrope,
+          sans-serif;
+        color: var(--dim);
+        padding: 10px 12px;
+        border-bottom: 2px solid var(--line);
+      }
+      .tabs-t td {
+        padding: 16px 12px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      .tabs-t td:first-child {
+        font:
+          800 17px Manrope,
+          sans-serif;
+      }
+      .ok {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 99px;
+        white-space: nowrap;
+      }
+      .ok.p {
+        background: var(--blue);
+        color: #fff;
+      }
+      .ok.d {
+        background: var(--blue2);
+        color: var(--ink);
+      }
+      .notes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+        gap: 16px;
+        margin-top: 28px;
+      }
+      .notes div {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 18px 20px;
+        font-size: 15px;
+        color: var(--dim);
+      }
+      .notes b {
+        display: block;
+        color: var(--ink);
+        font-family: Manrope, sans-serif;
+        margin-bottom: 4px;
+      }
+      @media (max-width: 600px) {
+        table {
+          font-size: 13px;
+        }
+        .stack thead {
+          display: none;
+        }
+        .stack tr {
+          display: grid;
+          padding-block: 10px;
+          border-bottom: 1px solid var(--line);
+        }
+        .stack td {
+          display: flow-root;
+          border: 0;
+          padding: 3px 0;
+          padding-inline-start: 6.5em;
+          text-align: start;
+        }
+        .stack td::before {
+          content: attr(data-l);
+          float: inline-start;
+          width: 6em;
+          margin-inline-start: -6.5em;
+          white-space: normal;
+          color: var(--dim);
+          font:
+            600 13px Inter,
+            sans-serif;
+        }
+      }
+
+      /* dual */
+      .dual {
+        background: var(--card);
+      }
+      .dual .in {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 48px;
+        align-items: center;
+      }
+      .dual svg {
+        width: 100%;
+        height: auto;
+      }
+      .flow {
+        stroke-dasharray: 6 8;
+        animation: flow 1s linear infinite;
+      }
+      @keyframes flow {
+        to {
+          stroke-dashoffset: -14;
+        }
+      }
+      .tag {
+        display: inline-block;
+        font-size: 13px;
+        padding: 3px 10px;
+        border-radius: 99px;
+        background: var(--hi);
+        color: #10162b;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+      @media (max-width: 860px) {
+        .dual .in {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* install */
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        gap: 16px;
+        margin: 36px 0;
+      }
+      .step {
+        border-top: 3px solid var(--blue);
+        padding-top: 16px;
+      }
+      .step b {
+        font:
+          800 15px Manrope,
+          sans-serif;
+        color: var(--blue);
+      }
+      .dl {
+        background: var(--blue);
+        color: #fff;
+        border-radius: 28px;
+        padding: clamp(28px, 5vw, 56px);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .dl h2 {
+        margin: 0;
+      }
+      .dl p {
+        color: #fff;
+        margin: 6px 0 0;
+      }
+      .dl .btn {
+        background: #fff;
+        color: var(--blue);
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        color: var(--dim);
+        font-size: 14px;
+      }
+      footer .in {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px 32px;
+        justify-content: space-between;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .mark {
+          background-size: 100% 100%;
+        }
+        .chip {
+          opacity: 1;
+        }
+      }
+
+      @keyframes w1 {
+        0% {
+          width: 0;
+        }
+        16%,
+        100% {
+          width: 420px;
+        }
+      }
+      @keyframes w2 {
+        0%,
+        18% {
+          width: 0;
+        }
+        34%,
+        100% {
+          width: 520px;
+        }
+      }
+      @keyframes w3 {
+        0%,
+        36% {
+          width: 0;
+        }
+        48%,
+        100% {
+          width: 520px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="in">
+        <a class="logo" href="#top"
+          ><svg viewBox="0 0 34 34">
+            <rect width="34" height="34" rx="8" fill="#2f66dc" />
+            <path
+              d="M8 24l6.5-11 4 6.5 2.5-4L26 24z"
+              fill="none"
+              stroke="#fff"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            /></svg
+          >AtlasNotes</a
+        >
+        <div class="links">
+          <a href="#funciones">Funciones</a><a href="#pizarra">Pizarra</a
+          ><a href="#privacidad">Privacidad</a
+          ><a href="#sincronizacion">Compatibilidad</a
+          ><a href="#tablets">Tablets</a><a href="#dual">Dual</a
+          ><a href="#instalar">Instalar</a>
+        </div>
+        <a
+          class="btn"
+          href="https://github.com/Pakitoh0/Atlasnotes/releases/latest"
+          >Descargar</a
+        >
+      </div>
+    </nav>
+
+    <header class="hero band" id="top">
+      <div class="dots"></div>
+      <div class="in">
+        <div>
+          <h1>Apuntes a mano, <span class="mark">solo tuyos</span>.</h1>
+          <p>
+            Cuadernos, pizarras infinitas y PDF para tablets Android con lápiz.
+            Sin cuenta, sin nube y sin permiso de Internet.
+          </p>
+          <div class="cta">
+            <a
+              class="btn"
+              href="https://github.com/Pakitoh0/Atlasnotes/releases/latest"
+              >Descargar el APK</a
+            >
+            <a class="btn ghost" href="https://github.com/Pakitoh0/Atlasnotes"
+              >Ver el código</a
+            >
+          </div>
+          <div class="meta">
+            Versión 1.0 · Android 8.0 o posterior · Gratis y de código abierto
+            (MIT)
+          </div>
+        </div>
+
+        <div
+          class="tab"
+          role="img"
+          aria-label="Tablet con AtlasNotes escribiendo apuntes"
+        >
+          <div class="scr">
+            <div class="bar">
+              <div class="tool on">
+                <svg width="16" height="16" viewBox="0 0 24 24">
+                  <path d="M9 2h6v13l-3 6-3-6z" fill="#2f66dc" />
+                </svg>
+              </div>
+              <div class="tool">
+                <svg width="16" height="16" viewBox="0 0 24 24">
+                  <path d="M9 2h6v13l-3 6-3-6z" fill="#e5393b" />
+                </svg>
+              </div>
+              <div class="tool">
+                <svg width="16" height="16" viewBox="0 0 24 24">
+                  <path d="M9 2h6v13l-3 6-3-6z" fill="#8a93a6" />
+                </svg>
+              </div>
+              <div class="tool">
+                <svg width="16" height="16" viewBox="0 0 24 24">
+                  <path d="M8 3h8v12l-4 5-4-5z" fill="#f1c232" />
+                </svg>
+              </div>
+              <div class="tool">
+                <svg width="16" height="16" viewBox="0 0 24 24">
+                  <rect
+                    x="8"
+                    y="3"
+                    width="8"
+                    height="16"
+                    rx="2"
+                    fill="#f2a7b8"
+                  />
+                </svg>
+              </div>
+              <span class="sw" style="background: #10162b"></span
+              ><span class="sw" style="background: #2f66dc"></span
+              ><span class="sw" style="background: #e5393b"></span
+              ><span class="sw" style="background: #1e9e5a"></span>
+            </div>
+            <div class="page">
+              <svg viewBox="0 0 640 380" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <clipPath id="c1">
+                    <rect
+                      class="w"
+                      x="40"
+                      y="10"
+                      height="70"
+                      width="420"
+                      style="animation-name: w1"
+                    />
+                  </clipPath>
+                  <clipPath id="c2">
+                    <rect
+                      class="w"
+                      x="40"
+                      y="90"
+                      height="60"
+                      width="520"
+                      style="animation-name: w2"
+                    />
+                  </clipPath>
+                  <clipPath id="c3">
+                    <rect
+                      class="w"
+                      x="40"
+                      y="150"
+                      height="60"
+                      width="520"
+                      style="animation-name: w3"
+                    />
+                  </clipPath>
+                </defs>
+                <g class="fade">
+                  <rect
+                    class="hl"
+                    x="44"
+                    y="120"
+                    width="250"
+                    height="26"
+                    fill="#ffd84a"
+                    style="transform-origin: 44px 0"
+                  />
+                  <text
+                    class="hand"
+                    x="44"
+                    y="62"
+                    font-size="46"
+                    fill="#2f66dc"
+                    clip-path="url(#c1)"
+                  >
+                    Física · Tema 3
+                  </text>
+                  <text
+                    class="hand"
+                    x="44"
+                    y="140"
+                    font-size="32"
+                    fill="#10162b"
+                    clip-path="url(#c2)"
+                  >
+                    Energía cinética: E = ½·m·v²
+                  </text>
+                  <text
+                    class="hand"
+                    x="44"
+                    y="196"
+                    font-size="32"
+                    fill="#10162b"
+                    clip-path="url(#c3)"
+                  >
+                    Se conserva si no hay rozamiento
+                  </text>
+                  <path
+                    id="wob"
+                    fill="none"
+                    stroke="#e5393b"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                    d="M470 290 C470 240 520 228 545 240 C585 255 590 300 560 322 C530 340 474 336 470 290 Z"
+                    stroke-dasharray="320"
+                    stroke-dashoffset="320"
+                  >
+                    <animate
+                      attributeName="stroke-dashoffset"
+                      values="320;320;0;0"
+                      keyTimes="0;.5;.6;1"
+                      dur="10s"
+                      repeatCount="indefinite"
+                    />
+                    <animate
+                      attributeName="d"
+                      dur="10s"
+                      repeatCount="indefinite"
+                      keyTimes="0;.66;.72;1"
+                      values="M470 290 C470 240 520 228 545 240 C585 255 590 300 560 322 C530 340 474 336 470 290 Z;M470 290 C470 240 520 228 545 240 C585 255 590 300 560 322 C530 340 474 336 470 290 Z;M470 285 C470 252 495 230 528 230 C561 230 586 252 586 285 C586 318 561 340 528 340 C495 340 470 318 470 285 Z;M470 285 C470 252 495 230 528 230 C561 230 586 252 586 285 C586 318 561 340 528 340 C495 340 470 318 470 285 Z"
+                    />
+                  </path>
+                  <path
+                    d="M300 300 q60 -40 150 -20"
+                    fill="none"
+                    stroke="#10162b"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-dasharray="180"
+                    stroke-dashoffset="180"
+                  >
+                    <animate
+                      attributeName="stroke-dashoffset"
+                      values="180;180;0;0"
+                      keyTimes="0;.48;.54;1"
+                      dur="10s"
+                      repeatCount="indefinite"
+                    />
+                  </path>
+                  <text
+                    class="hand"
+                    x="80"
+                    y="318"
+                    font-size="30"
+                    fill="#2f66dc"
+                    clip-path="url(#c4)"
+                  >
+                    v = 0 → E = 0
+                  </text>
+                </g>
+              </svg>
+              <div class="chip" style="right: 6%; top: 18%">
+                Figura corregida
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="band" id="funciones">
+      <div class="in">
+        <h2>Todo lo que pide una clase, en una app</h2>
+        <p class="lead">
+          Pensada para escribir con lápiz durante horas, sin que la interfaz se
+          meta en medio.
+        </p>
+        <div class="grid" id="feats"></div>
+      </div>
+    </section>
+
+    <section class="board band" id="pizarra">
+      <div class="in">
+        <div class="inf" role="img" aria-label="Pizarra infinita moviéndose">
+          <div class="world">
+            <div
+              class="note"
+              style="
+                background: #ffe680;
+                left: 14%;
+                top: 14%;
+                transform: rotate(-3deg);
+              "
+            >
+              Ideas para el TFG
+            </div>
+            <div
+              class="note"
+              style="
+                background: #bfe3ff;
+                left: 52%;
+                top: 34%;
+                transform: rotate(2deg);
+              "
+            >
+              Repasar tema 4
+            </div>
+            <div
+              class="note"
+              style="
+                background: #ffc9d6;
+                left: 30%;
+                top: 66%;
+                transform: rotate(-1deg);
+              "
+            >
+              Examen: 14 ene
+            </div>
+            <div class="note" style="background: #c9f0c9; left: 78%; top: 78%">
+              Fórmulas
+            </div>
+            <svg
+              style="
+                position: absolute;
+                inset: 0;
+                width: 140%;
+                height: 140%;
+                overflow: visible;
+              "
+              viewBox="0 0 560 420"
+            >
+              <path
+                d="M120 80 C200 90 230 140 280 150"
+                stroke="#10162b"
+                stroke-width="2.5"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <path
+                d="M300 175 C280 230 220 250 190 270"
+                stroke="#10162b"
+                stroke-width="2.5"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <path
+                d="M360 320 c30 -10 60 -12 100 -2"
+                stroke="#2f66dc"
+                stroke-width="3"
+                fill="none"
+              />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h2>Una pizarra que no se acaba</h2>
+          <p>
+            Lienzo sin bordes con pósits, tablas, figuras, regla y conectores
+            que siguen a los objetos. Y sigue fluida aunque la llenes.
+          </p>
+          <div class="stats">
+            <div class="stat">
+              <b data-n="91">0</b><span>fps al mover la pizarra</span>
+            </div>
+            <div class="stat">
+              <b data-n="50000" data-k>0</b><span>trazos a la vista</span>
+            </div>
+          </div>
+          <p style="font-size: 14px; margin-top: 16px">
+            Medido en una Samsung Galaxy Tab S10 Lite (SM-X400, 90 Hz).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="priv band" id="privacidad">
+      <div class="in">
+        <div>
+          <h2>Tus apuntes no salen de tu tablet</h2>
+          <p class="lead">
+            La app ni siquiera tiene permiso para conectarse a Internet. No hay
+            nada que espiar.
+          </p>
+          <ul class="list">
+            <li>Sin cuenta, anuncios ni telemetría.</li>
+            <li>
+              El permiso de Internet se elimina, también el que traen las
+              bibliotecas.
+            </li>
+            <li>
+              El reconocimiento de texto y fórmulas funciona sin conexión.
+            </li>
+            <li>
+              Tus notas son archivos normales que puedes copiar y respaldar.
+            </li>
+          </ul>
+        </div>
+        <div class="shield">
+          <span class="ring"></span><span class="ring"></span
+          ><span class="ring"></span>
+          <svg
+            width="46%"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="var(--blue)"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" />
+            <path d="M8 12l3 3 5-6" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top: 0">
+      <div class="in">
+        <h2>Así se ve</h2>
+        <div class="gal" id="gal">
+          <figure>
+            <img
+              src="img/guia-biblioteca.jpg"
+              alt="Biblioteca con carpetas y notas"
+              loading="lazy"
+            />
+            <figcaption>
+              Biblioteca con carpetas, favoritas y buscador
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="img/guia-portadas.jpg"
+              alt="Selector de portadas de cuaderno"
+              loading="lazy"
+            />
+            <figcaption>16 portadas para tus cuadernos</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="img/guia-herramientas.jpg"
+              alt="Herramientas de escritura"
+              loading="lazy"
+            />
+            <figcaption>Plumas, subrayador y goma</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="img/guia-editor-oscuro.jpg"
+              alt="Editor en tema oscuro"
+              loading="lazy"
+            />
+            <figcaption>Tema oscuro</figcaption>
+          </figure>
+        </div>
+        <div class="galnav">
+          <button type="button" id="prev" aria-label="Anterior">‹</button
+          ><button type="button" id="next" aria-label="Siguiente">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sync band" id="sincronizacion">
+      <div class="in">
+        <div>
+          <h2>Sincronización y compatibilidad: lo que puede y lo que no</h2>
+          <p class="lead">
+            Sin letra pequeña. Esto es exactamente lo que AtlasNotes 1.0 permite
+            con tus notas y en qué dispositivos funciona.
+          </p>
+          <div class="legend">
+            <span>✓ Sí</span><span>↻ A mano</span><span>✕ No</span>
+          </div>
+        </div>
+        <div class="rows">
+          <h3>Sincronización</h3>
+          <div class="rows" id="syncrows"></div>
+          <h3 style="margin-top: 20px">Compatibilidad</h3>
+          <div class="rows" id="comprows"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="tablets">
+      <div class="in">
+        <h2>¿Funciona en mi tablet?</h2>
+        <p class="lead">
+          Si tu tablet tiene Android 8.0 o posterior y un lápiz activo,
+          AtlasNotes funciona tal como viene de fábrica. Estas son las familias
+          más comunes y el lápiz que necesitas.
+        </p>
+        <div style="overflow-x: auto">
+          <table class="tabs-t stack">
+            <thead>
+              <tr>
+                <th>Marca</th>
+                <th>Modelos</th>
+                <th>Lápiz</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tabrows"></tbody>
+          </table>
+        </div>
+        <div class="notes">
+          <div>
+            <b>Probada de verdad</b>Cada versión se prueba en una Samsung Galaxy
+            Tab S10 Lite con S Pen. El resto usa el mismo sistema de lápiz
+            estándar de Android, así que debería funcionar igual.
+          </div>
+          <div>
+            <b>¿Tu tablet no tiene lápiz activo?</b>Puedes escribir con el dedo
+            o con un lápiz de goma (capacitivo), pero sin presión ni botón para
+            borrar. Es el caso, por ejemplo, de la Redmi Pad SE.
+          </div>
+          <div>
+            <b>¿La has probado en otra?</b>Cuéntalo en
+            <a href="https://github.com/Pakitoh0/Atlasnotes/issues"
+              >GitHub Issues</a
+            >
+            con el modelo y el lápiz, y la añadimos a la lista.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dual band" id="dual">
+      <div class="in">
+        <div>
+          <span class="tag">Experimental</span>
+          <h2>Dual: tu nota, también en el PC</h2>
+          <p>
+            Conecta la tablet por USB a un ordenador con Linux y la nota abierta
+            aparece en la pantalla grande. Puedes dibujar y escribir texto desde
+            el PC, y si se suelta el cable tienes 30 segundos para volver a
+            enchufarlo sin perder nada.
+          </p>
+        </div>
+        <svg
+          viewBox="0 0 520 300"
+          role="img"
+          aria-label="Tablet conectada por cable a un ordenador"
+        >
+          <rect
+            x="250"
+            y="30"
+            width="250"
+            height="160"
+            rx="10"
+            fill="#1b2030"
+          />
+          <rect x="262" y="42" width="226" height="136" rx="4" fill="#fdfdfb" />
+          <rect x="345" y="190" width="60" height="30" fill="#1b2030" />
+          <rect x="320" y="218" width="110" height="10" rx="4" fill="#1b2030" />
+          <rect
+            x="20"
+            y="110"
+            width="170"
+            height="115"
+            rx="14"
+            fill="#1b2030"
+          />
+          <rect x="30" y="120" width="150" height="95" rx="6" fill="#fdfdfb" />
+          <path
+            d="M190 190 C230 250 300 260 345 228"
+            class="flow"
+            fill="none"
+            stroke="var(--blue)"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <g font-family="Caveat,cursive" font-weight="700">
+            <text x="44" y="160" font-size="22" fill="#2f66dc">Tema 3</text>
+            <text x="280" y="96" font-size="40" fill="#2f66dc">Tema 3</text>
+          </g>
+          <path
+            d="M44 180 q30 -14 60 0 t60 0"
+            stroke="#10162b"
+            stroke-width="2"
+            fill="none"
+          />
+          <path
+            d="M280 130 q60 -26 110 0 t100 0"
+            stroke="#10162b"
+            stroke-width="3"
+            fill="none"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <section class="band" id="instalar">
+      <div class="in">
+        <h2>Instálala en un minuto</h2>
+        <div class="steps">
+          <div class="step">
+            <b>Paso 1</b>
+            <p>
+              Descarga <code>AtlasNotes-1.0.0.apk</code> desde la última release
+              en GitHub.
+            </p>
+          </div>
+          <div class="step">
+            <b>Paso 2</b>
+            <p>
+              Ábrelo en la tablet. Android te pedirá permiso para instalar apps
+              de esa fuente la primera vez.
+            </p>
+          </div>
+          <div class="step">
+            <b>Paso 3</b>
+            <p>Las actualizaciones se instalan encima, sin perder tus notas.</p>
+          </div>
+        </div>
+        <div class="dl">
+          <div>
+            <h2>Empieza a escribir</h2>
+            <p>Gratis, sin cuenta y de código abierto.</p>
+          </div>
+          <a
+            class="btn"
+            href="https://github.com/Pakitoh0/Atlasnotes/releases/latest"
+            >Descargar AtlasNotes</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <footer class="band" style="padding-block: 32px">
+      <div class="in">
+        <span>© 2026 Pakitoh0 · Licencia MIT</span>
+        <span
+          ><a href="https://github.com/Pakitoh0/Atlasnotes">GitHub</a> ·
+          <a href="https://github.com/Pakitoh0/Atlasnotes/issues"
+            >Informar de un fallo</a
+          ></span
+        >
+      </div>
+    </footer>
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <clipPath id="c4">
+          <rect x="70" y="280" height="50" width="0">
+            <animate
+              attributeName="width"
+              values="0;0;300;300"
+              keyTimes="0;.74;.84;1"
+              dur="10s"
+              repeatCount="indefinite"
+            />
+          </rect>
+        </clipPath>
+      </defs>
+    </svg>
+
+    <script>
+      {
+        const feats = [
+          [
+            "Escribir",
+            "Pluma de ave, estilográfica, bolígrafo y grafito. Trazo continuo, discontinuo o punteado.",
+            '<path class="d" d="M4 20c4-1 6-5 9-9l5-5 2 2-5 5c-4 3-8 5-9 9z"/><path d="M14 6l4 4"/>',
+          ],
+          [
+            "Cuadernos",
+            "Rayado, cuadrícula, puntos, Cornell o pentagrama, y 16 portadas.",
+            '<rect x="5" y="3" width="14" height="18" rx="2"/><path class="d" d="M9 8h6M9 12h6M9 16h4"/>',
+          ],
+          [
+            "PDF",
+            "Abre un PDF, escribe encima y guárdalo. Tus trazos siguen siendo editables.",
+            '<path d="M6 2h9l4 4v16H6z"/><path class="d" d="M9 14c2-3 3 2 5-1s2 1 3 0"/>',
+          ],
+          [
+            "Audio",
+            "Graba la clase mientras escribes. La tinta queda unida a la grabación.",
+            '<rect x="9" y="3" width="6" height="11" rx="3"/><path class="d" d="M5 11a7 7 0 0014 0M12 18v3"/>',
+          ],
+          [
+            "Reconocimiento",
+            "Figuras limpias, texto manuscrito y fórmulas a LaTeX, con vista previa.",
+            '<path class="d" d="M4 12c0-5 4-8 8-8s8 3 8 8-4 8-8 8-8-3-8-8z"/><path d="M9 12l2 2 4-4"/>',
+          ],
+          [
+            "Exportar",
+            "Notas y pizarras a PDF, PNG o JPEG. Pizarras en A4 para imprimir.",
+            '<path d="M12 3v12M7 10l5 5 5-5"/><path class="d" d="M4 17v3h16v-3"/>',
+          ],
+          [
+            "Organizar",
+            "Carpetas con color, favoritas, recientes, buscador y papelera.",
+            '<path class="d" d="M3 6h7l2 2h9v11H3z"/>',
+          ],
+          [
+            "Copia de seguridad",
+            "Un archivo .atlasnotes con tus notas, que se restaura sin pisar nada.",
+            '<path class="d" d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/>',
+          ],
+        ];
+        document.getElementById("feats").innerHTML = feats
+          .map(
+            (f) =>
+              `<div class="f"><svg viewBox="0 0 24 24">${f[2]}</svg><h3>${f[0]}</h3><p>${f[1]}</p></div>`,
+          )
+          .join("");
+
+        const sync = [
+          [
+            "si",
+            "✓",
+            "Ver y editar la nota en tu PC, en directo",
+            "Con Dual, por cable USB a un ordenador con Linux. Dibujas y escribes texto desde el PC. Necesita activar la depuración USB. Experimental.",
+          ],
+          [
+            "si",
+            "✓",
+            "Seguir si se suelta el cable",
+            "Tienes 30 segundos para volver a enchufarlo sin perder la sesión.",
+          ],
+          [
+            "mano",
+            "↻",
+            "Pasar tus notas a otra tablet",
+            "Con la copia de seguridad: un archivo .atlasnotes que se restaura en una carpeta nueva, sin pisar nada.",
+          ],
+          [
+            "mano",
+            "↻",
+            "Llevarte una nota a cualquier sitio",
+            "Expórtala a PDF, PNG o JPEG y compártela como quieras.",
+          ],
+          [
+            "no",
+            "✕",
+            "Sincronizar con la nube",
+            "A propósito: la app no tiene permiso de Internet, así que no puede subir nada.",
+          ],
+          ["no", "✕", "Dual en Windows o macOS", "De momento, solo Linux."],
+        ];
+        document.getElementById("syncrows").innerHTML = sync
+          .map(
+            (r) =>
+              `<div class="row ${r[0]}"><i aria-hidden="true">${r[1]}</i><div><b>${r[2]}</b><span>${r[3]}</span></div></div>`,
+          )
+          .join("");
+        const comp = [
+          [
+            "si",
+            "✓",
+            "Android 8.0 o posterior, tal como viene de fábrica",
+            "Se instala el APK y listo: sin root ni ajustes especiales. Pensada para tablets con lápiz.",
+          ],
+          [
+            "si",
+            "✓",
+            "Lápices activos",
+            "Usa el sistema de lápiz estándar de Android, con presión y botón lateral para borrar. Mira abajo qué tablets y lápices sirven.",
+          ],
+          [
+            "mano",
+            "↻",
+            "Reconocimiento de texto y fórmulas",
+            "Solo en procesadores ARM de 64 bits (casi todas las tablets actuales) y tras importar los modelos desde Ajustes.",
+          ],
+          [
+            "no",
+            "✕",
+            "iPad, iPhone, Windows o macOS",
+            "AtlasNotes es solo para Android.",
+          ],
+        ];
+        document.getElementById("comprows").innerHTML = comp
+          .map(
+            (r) =>
+              `<div class="row ${r[0]}"><i aria-hidden="true">${r[1]}</i><div><b>${r[2]}</b><span>${r[3]}</span></div></div>`,
+          )
+          .join("");
+        const tabs = [
+          [
+            "Samsung",
+            "Galaxy Tab S3 en adelante: Tab S6 Lite, S7, S8, S9, S10 y S11, incluidas las FE y la S10 Lite",
+            "S Pen (viene en la caja)",
+            "p",
+            "Probada",
+          ],
+          [
+            "Lenovo",
+            "Tab P11, P11 Pro, P12, Tab M11, Idea Tab Pro y Yoga Tab Plus",
+            "Lenovo Precision Pen o Tab Pen, según el modelo",
+            "d",
+            "Compatible, sin probar",
+          ],
+          [
+            "Xiaomi",
+            "Xiaomi Pad 5, Pad 6, Pad 6S Pro, Pad 7 y Pad 7 Pro",
+            "Xiaomi Smart Pen o Focus Pen",
+            "d",
+            "Compatible, sin probar",
+          ],
+          [
+            "Redmi",
+            "Redmi Pad Pro",
+            "Redmi Smart Pen",
+            "d",
+            "Compatible, sin probar",
+          ],
+          [
+            "OnePlus",
+            "OnePlus Pad y Pad 2",
+            "OnePlus Stylo",
+            "d",
+            "Compatible, sin probar",
+          ],
+        ];
+        document.getElementById("tabrows").innerHTML = tabs
+          .map(
+            (t) =>
+              `<tr><td data-l="Marca">${t[0]}</td><td data-l="Modelos">${t[1]}</td><td data-l="Lápiz">${t[2]}</td><td data-l="Estado"><span class="ok ${t[3]}">${t[4]}</span></td></tr>`,
+          )
+          .join("");
+        const fmt = (n) => n.toLocaleString("es-ES");
+        const nums = document.querySelectorAll("[data-n]");
+        const run = (el) => {
+          const t = +el.dataset.n,
+            t0 = performance.now();
+          const step = (now) => {
+            const k = Math.min(1, (now - t0) / 1400),
+              v = Math.round(t * (1 - (1 - k) ** 3));
+            el.textContent = fmt(v);
+            if (k < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        };
+        nums.forEach((el) => (el.textContent = fmt(+el.dataset.n)));
+        if (
+          !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          "IntersectionObserver" in window
+        ) {
+          const io = new IntersectionObserver(
+            (es) =>
+              es.forEach((e) => {
+                if (e.isIntersecting) {
+                  run(e.target);
+                  io.unobserve(e.target);
+                }
+              }),
+            { threshold: 0.6 },
+          );
+          nums.forEach((el) => io.observe(el));
+        }
+        const gal = document.getElementById("gal");
+        const go = (d) =>
+          gal.scrollBy({ left: d * gal.clientWidth * 0.8, behavior: "smooth" });
+        document.getElementById("prev").onclick = () => go(-1);
+        document.getElementById("next").onclick = () => go(1);
+        gal.tabIndex = 0;
+        gal.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft") go(-1);
+          if (e.key === "ArrowRight") go(1);
+        });
+      }
+    </script>
+  </body>
+</html>

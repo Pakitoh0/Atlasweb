@@ -1,0 +1,28 @@
+{
+  "name": "atlasweb",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Web de presentación de AtlasNotes",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "preview": "node tools/build.mjs && node tools/serve.mjs 4321",
+    "format": "prettier --write . --ignore-path .gitignore --ignore-path config/prettierignore",
+    "format:check": "prettier --check . --ignore-path .gitignore --ignore-path config/prettierignore",
+    "check:guard": "node tools/guard.mjs",
+    "check:links": "node tools/check-links.mjs",
+    "check:html": "html-validate --config config/htmlvalidate.json \"dist/**/*.html\" ops/maintenance.html",
+    "check:size": "node tools/check-size.mjs",
+    "check:commits": "node tools/commit-msg.mjs --range origin/main..HEAD",
+    "lighthouse": "pnpm dlx @lhci/cli@0.15.1 autorun --config=config/lighthouserc.json",
+    "test:e2e": "playwright test --config config/playwright.config.ts",
+    "prepare": "lefthook install || true"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "html-validate": "^11.29.0",
+    "lefthook": "^1.13.6",
+    "prettier": "^3.10.3"
+  }
+}
