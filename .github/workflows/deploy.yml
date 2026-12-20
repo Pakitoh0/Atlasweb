@@ -123,7 +123,7 @@ jobs:
 
   # ─── 4. Dependencias ──────────────────────────────────────────────────────
   dependencias:
-    name: "Dependencias: audit y review"
+    name: "Dependencias: lockfile y audit"
     if: ${{ !(inputs.maintenance == true || vars.MAINTENANCE_MODE == 'true') }}
     runs-on: ubuntu-latest
     permissions:
