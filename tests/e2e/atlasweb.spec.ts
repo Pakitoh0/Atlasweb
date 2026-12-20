@@ -30,7 +30,7 @@ test("los botones de descarga llevan a las releases de Atlasnotes", async ({
 }) => {
   await page.goto("./");
   const links = page.locator(
-    'a[href="https://github.com/Pakitoh0/Atlasnotes/releases/latest"]',
+    'a[href="https://github.com/Pakitoh0/Atlasnotes/releases/latest/download/AtlasNotes-1.0.0.apk"]',
   );
   expect(await links.count()).toBeGreaterThanOrEqual(3);
 });
