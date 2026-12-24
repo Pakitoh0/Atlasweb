@@ -918,6 +918,54 @@
           sans-serif;
         color: var(--blue);
       }
+      #instalar .lead {
+        margin-top: 12px;
+        max-width: 60ch;
+      }
+      .step .btn {
+        margin-top: 14px;
+      }
+      .help {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 32px 56px;
+        align-items: start;
+        margin-bottom: 48px;
+      }
+      .help h3 {
+        margin: 0 0 8px;
+      }
+      .help details {
+        border-bottom: 1px solid var(--line);
+      }
+      .help summary {
+        cursor: pointer;
+        font-weight: 600;
+        padding: 14px 0;
+      }
+      .help details p {
+        margin: 0 0 16px;
+        max-width: 62ch;
+      }
+      .qr {
+        width: 180px;
+        font-size: 14px;
+      }
+      .qr img {
+        display: block;
+        border-radius: 12px;
+      }
+      .qr p {
+        margin: 12px 0 0;
+      }
+      @media (max-width: 700px) {
+        .help {
+          grid-template-columns: 1fr;
+        }
+        .qr {
+          display: none;
+        }
+      }
       .dl {
         background: var(--blue);
         color: #fff;
@@ -1023,7 +1071,7 @@
         </div>
         <a
           class="btn"
-          href="https://github.com/Pakitoh0/Atlasnotes/releases/latest/download/AtlasNotes-1.0.0.apk"
+          href="https://github.com/Pakitoh0/Atlasnotes/releases/latest/download/AtlasNotes.apk"
           >Descargar</a
         >
       </div>
@@ -1041,7 +1089,7 @@
           <div class="cta">
             <a
               class="btn"
-              href="https://github.com/Pakitoh0/Atlasnotes/releases/latest/download/AtlasNotes-1.0.0.apk"
+              href="https://github.com/Pakitoh0/Atlasnotes/releases/latest/download/AtlasNotes.apk"
               >Descargar el APK</a
             >
             <a class="btn ghost" href="https://github.com/Pakitoh0/Atlasnotes"
@@ -1559,24 +1607,91 @@
     <section class="band" id="instalar">
       <div class="in">
         <h2>Instálala en un minuto</h2>
+        <p class="lead">
+          Abre esta página en la tablet donde quieras usar AtlasNotes y sigue
+          los pasos. No hace falta saber de informática.
+        </p>
         <div class="steps">
           <div class="step">
-            <b>Paso 1</b>
+            <b>Paso 1 · Descarga</b>
             <p>
-              Pulsa Descargar y se bajará <code>AtlasNotes-1.0.0.apk</code>
-              directamente desde GitHub.
+              Pulsa el botón y espera a que termine. Si el navegador avisa de
+              que el archivo puede ser dañino, pulsa
+              <strong>Descargar igualmente</strong>: sale con cualquier app que
+              no venga de Google Play.
+            </p>
+            <a
+              class="btn"
+              href="https://github.com/Pakitoh0/Atlasnotes/releases/latest/download/AtlasNotes.apk"
+              >Descargar AtlasNotes</a
+            >
+          </div>
+          <div class="step">
+            <b>Paso 2 · Abre el archivo</b>
+            <p>
+              Toca el aviso de descarga completada. Si ya no lo ves, abre la app
+              <strong>Archivos</strong> o <strong>Mis archivos</strong>, entra
+              en Descargas y toca <strong>AtlasNotes.apk</strong>.
             </p>
           </div>
           <div class="step">
-            <b>Paso 2</b>
+            <b>Paso 3 · Instala</b>
             <p>
-              Ábrelo en la tablet. Android te pedirá permiso para instalar apps
-              de esa fuente la primera vez.
+              La primera vez, la tablet te pedirá permiso. Pulsa
+              <strong>Ajustes</strong>, activa el interruptor, vuelve atrás y
+              pulsa <strong>Instalar</strong>. Después, abre AtlasNotes como
+              cualquier otra app.
             </p>
           </div>
-          <div class="step">
-            <b>Paso 3</b>
-            <p>Las actualizaciones se instalan encima, sin perder tus notas.</p>
+        </div>
+        <div class="help">
+          <div>
+            <h3>¿Algo no va?</h3>
+            <details>
+              <summary>Mi tablet Samsung no me deja instalarla</summary>
+              <p>
+                Suele ser el Bloqueador automático. Entra en
+                <strong>Ajustes</strong>,
+                <strong>Seguridad y privacidad</strong>,
+                <strong>Bloqueador automático</strong> y apágalo. Instala
+                AtlasNotes y vuelve a encenderlo.
+              </p>
+            </details>
+            <details>
+              <summary>Sale un aviso de Google Play Protect</summary>
+              <p>
+                Google avisa cuando no conoce una app. Si la has descargado con
+                el botón de esta página, pulsa <strong>Más detalles</strong> y
+                después <strong>Instalar de todas formas</strong>.
+              </p>
+            </details>
+            <details>
+              <summary>Dice que la app no es compatible</summary>
+              <p>
+                Hace falta Android 8.0 o posterior. No funciona en iPad ni en
+                ordenadores.
+              </p>
+            </details>
+            <details>
+              <summary>Ya la tengo. ¿Cómo la actualizo?</summary>
+              <p>
+                Repite los mismos pasos, sin borrar la app antes. La versión
+                nueva se instala encima y tus notas se conservan.
+              </p>
+            </details>
+          </div>
+          <div class="qr">
+            <img
+              src="img/qr-instalar.svg"
+              width="148"
+              height="148"
+              loading="lazy"
+              alt="Código QR que abre esta página en la tablet"
+            />
+            <p>
+              <strong>¿Estás en el ordenador?</strong> Apunta aquí con la cámara
+              de la tablet para seguir en ella.
+            </p>
           </div>
         </div>
         <div class="dl">
@@ -1591,7 +1706,7 @@
           </div>
           <a
             class="btn"
-            href="https://github.com/Pakitoh0/Atlasnotes/releases/latest/download/AtlasNotes-1.0.0.apk"
+            href="https://github.com/Pakitoh0/Atlasnotes/releases/latest/download/AtlasNotes.apk"
             >Descargar AtlasNotes</a
           >
         </div>
@@ -1720,7 +1835,7 @@
             "si",
             "✓",
             "Android 8.0 o posterior, tal como viene de fábrica",
-            "Se instala el APK y listo: sin root ni ajustes especiales. Pensada para tablets con lápiz.",
+            "Se instala el APK y listo, sin root. Pensada para tablets con lápiz.",
           ],
           [
             "si",

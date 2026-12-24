@@ -25,14 +25,14 @@ test("la portada carga sin errores y con el título", async ({ page }) => {
   );
 });
 
-test("los botones de descarga llevan a las releases de Atlasnotes", async ({
+test("los botones de descarga bajan el APK de la última release", async ({
   page,
 }) => {
   await page.goto("./");
   const links = page.locator(
-    'a[href="https://github.com/Pakitoh0/Atlasnotes/releases/latest/download/AtlasNotes-1.0.0.apk"]',
+    'a[href="https://github.com/Pakitoh0/Atlasnotes/releases/latest/download/AtlasNotes.apk"]',
   );
-  expect(await links.count()).toBeGreaterThanOrEqual(3);
+  expect(await links.count()).toBeGreaterThanOrEqual(4);
 });
 
 test("la tabla de tablets lista las marcas y la probada", async ({ page }) => {
@@ -78,9 +78,10 @@ test("la galería avanza con el botón siguiente", async ({ page }) => {
     .toBeGreaterThan(before);
 });
 
+// El QR se oculta en móvil, así que solo se miran las visibles
 test("las imágenes cargan", async ({ page }) => {
   await page.goto("./");
-  for (const img of await page.locator("img").all()) {
+  for (const img of await page.locator("img:visible").all()) {
     await img.scrollIntoViewIfNeeded();
     await expect
       .poll(() =>
