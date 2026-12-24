@@ -33,7 +33,7 @@ jobs:
             fi
           }
           check "Portada" "$SITE_URL" 200 "Apuntes a mano"
-          check "Tabla de tablets" "$SITE_URL" 200 "tabrows"
+          check "Botón de descarga" "$SITE_URL" 200 "AtlasNotes.apk"
           check "404 propia" "${SITE_URL}no-existe-monitor" 404 "missing-path"
           check "Imagen Open Graph" "${SITE_URL}og.png" 200
           check "Sitemap" "${SITE_URL}sitemap.xml" 200 "urlset"

@@ -1,4 +1,4 @@
-// Tests end-to-end de la web: contenido, enlaces, tablets, galería, 404, CSP y móvil
+// Tests end-to-end de la web: contenido, descarga, lápiz, menú, 404, CSP y móvil
 import { test, expect, type Page } from "@playwright/test";
 
 /** Recoge errores de consola y violaciones de CSP durante el test. */
@@ -17,12 +17,9 @@ test("la portada carga sin errores y con el título", async ({ page }) => {
   await page.goto("./");
   await expect(page).toHaveTitle(/AtlasNotes/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Apuntes a mano",
+    "Tus apuntes",
   );
-  // Las fuentes de Google pueden fallar sin red; el resto no puede dar errores
-  expect(errors.filter((e) => !/fonts\.(googleapis|gstatic)/.test(e))).toEqual(
-    [],
-  );
+  expect(errors).toEqual([]);
 });
 
 test("los botones de descarga bajan el APK de la última release", async ({
@@ -32,28 +29,55 @@ test("los botones de descarga bajan el APK de la última release", async ({
   const links = page.locator(
     'a[href="https://github.com/Pakitoh0/Atlasnotes/releases/latest/download/AtlasNotes.apk"]',
   );
-  expect(await links.count()).toBeGreaterThanOrEqual(4);
+  expect(await links.count()).toBeGreaterThanOrEqual(2);
 });
 
-test("la tabla de tablets lista las marcas y la probada", async ({ page }) => {
+test("el contenido se lee sin JavaScript", async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto("http://127.0.0.1:4322/Atlasweb/");
+  await expect(page.locator("#funciones article")).toHaveCount(6);
+  await expect(page.locator("#instalar article")).toHaveCount(3);
+  await ctx.close();
+});
+
+test("se puede dibujar, deshacer y volver al ejemplo", async ({ page }) => {
   await page.goto("./");
-  const rows = page.locator("#tabrows tr");
-  await expect(rows).toHaveCount(5);
-  for (const brand of ["Samsung", "Lenovo", "Xiaomi", "Redmi", "OnePlus"]) {
-    await expect(page.locator("#tabrows")).toContainText(brand);
-  }
-  await expect(rows.first()).toContainText("Probada");
+  await page
+    .locator(".actions")
+    .getByRole("button", { name: "Probar el lápiz" })
+    .click();
+  const paper = page.locator(".paper svg");
+  // El botón desplaza la página con suavidad: se espera a que la tablet se quede quieta
+  await expect(async () => {
+    const a = await paper.boundingBox();
+    await page.waitForTimeout(150);
+    expect(await paper.boundingBox()).toEqual(a);
+  }).toPass();
+  const box = (await paper.boundingBox())!;
+  await page.mouse.move(box.x + 40, box.y + 60);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 160, box.y + 110, { steps: 8 });
+  await page.mouse.up();
+  await expect(paper.locator("path")).toHaveCount(1);
+  await page.getByRole("button", { name: "Deshacer" }).click();
+  await expect(paper.locator("path")).toHaveCount(0);
+  await page.getByRole("button", { name: "Volver al ejemplo" }).click();
+  await expect(paper).toContainText("Movimiento parabólico");
 });
 
-test("la sección de sincronización dice qué se puede y qué no", async ({
+test("el menú del móvil se abre y se cierra con Escape", async ({
   page,
+  isMobile,
 }) => {
+  test.skip(!isMobile, "en escritorio el menú está siempre a la vista");
   await page.goto("./");
-  await expect(page.locator("#syncrows .row")).toHaveCount(6);
-  await expect(page.locator("#syncrows")).toContainText(
-    "Sincronizar con la nube",
-  );
-  await expect(page.locator("#comprows .row")).toHaveCount(4);
+  const link = page.locator("nav").getByRole("link", { name: "Funciones" });
+  await expect(link).toBeHidden();
+  await page.getByRole("button", { name: "Menú" }).click();
+  await expect(link).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(link).toBeHidden();
 });
 
 test("los enlaces del menú llevan a secciones que existen", async ({
@@ -61,21 +85,10 @@ test("los enlaces del menú llevan a secciones que existen", async ({
 }) => {
   await page.goto("./");
   const hrefs = await page
-    .locator("nav .links a")
+    .locator("nav a")
     .evaluateAll((as) => as.map((a) => a.getAttribute("href")));
   expect(hrefs.length).toBeGreaterThan(4);
   for (const href of hrefs) await expect(page.locator(href!)).toHaveCount(1);
-});
-
-test("la galería avanza con el botón siguiente", async ({ page }) => {
-  await page.goto("./");
-  const gal = page.locator("#gal");
-  await gal.scrollIntoViewIfNeeded();
-  const before = await gal.evaluate((el) => el.scrollLeft);
-  await page.locator("#next").click();
-  await expect
-    .poll(() => gal.evaluate((el) => el.scrollLeft))
-    .toBeGreaterThan(before);
 });
 
 // El QR se oculta en móvil, así que solo se miran las visibles
@@ -107,6 +120,7 @@ test("la página declara una CSP sin scripts externos", async ({ page }) => {
     .locator('meta[http-equiv="Content-Security-Policy"]')
     .getAttribute("content");
   expect(csp).toContain("default-src 'self'");
+  expect(csp).toContain("script-src 'self';");
   expect(csp).toContain("connect-src 'none'");
 });
 
@@ -126,7 +140,7 @@ test("con movimiento reducido no hay animaciones", async ({ browser }) => {
   const page = await ctx.newPage();
   await page.goto("http://127.0.0.1:4322/Atlasweb/");
   const anim = await page
-    .locator(".tab")
+    .locator(".stars")
     .evaluate((el) => getComputedStyle(el).animationName);
   expect(anim).toBe("none");
   await ctx.close();
