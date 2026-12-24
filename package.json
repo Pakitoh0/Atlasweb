@@ -6,6 +6,7 @@
   "description": "Web de presentación de AtlasNotes",
   "packageManager": "pnpm@10.28.0",
   "scripts": {
+    "dev": "vite --config config/vite.config.mjs",
     "build": "node tools/build.mjs",
     "preview": "node tools/build.mjs && node tools/serve.mjs 4321",
     "format": "prettier --write . --ignore-path .gitignore --ignore-path config/prettierignore",
@@ -23,6 +24,11 @@
     "@playwright/test": "^1.66.1",
     "html-validate": "^11.29.0",
     "lefthook": "^1.13.6",
-    "prettier": "^3.10.3"
+    "prettier": "^3.10.3",
+    "vite": "8.3.8"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }
