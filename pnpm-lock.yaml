@@ -12,8 +12,8 @@ importers:
         specifier: ^1.66.1
         version: 1.66.1
       html-validate:
-        specifier: ^11.29.0
-        version: 11.29.0
+        specifier: ^11.30.0
+        version: 11.30.0
       lefthook:
         specifier: ^1.13.6
         version: 1.13.6
@@ -47,8 +47,8 @@ packages:
   fast-uri@3.1.9:
     resolution: {integrity: sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==}
 
-  html-validate@11.29.0:
-    resolution: {integrity: sha512-5rSDIABzf72W8MmfMdZJy/B4PjVFJHESH7IzrWc42tHbo9P7VibNXHDH7i1cWlAXkepHG8hLIx0Qn4NPcU5eEQ==}
+  html-validate@11.30.0:
+    resolution: {integrity: sha512-tlzzEV32nrWk5r6jPgVLKi2+1U+PRzxicQi8SDf3JvIh5I5kZ7UgxlV3oCvTLhj7QcMPyp1pBfTfdOkAkbcopQ==}
     engines: {node: ^22.22.0 || >= 24.8.0}
     hasBin: true
     peerDependencies:
@@ -184,7 +184,7 @@ snapshots:
 
   fast-uri@3.1.9: {}
 
-  html-validate@11.29.0:
+  html-validate@11.30.0:
     dependencies:
       '@html-validate/stylish': 6.2.0
       '@sidvind/better-ajv-errors': 7.0.0(ajv@8.20.0)
