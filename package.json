@@ -22,7 +22,7 @@
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "html-validate": "^11.29.0",
-    "lefthook": "^1.13.6",
+    "lefthook": "^2.3.3",
     "prettier": "^3.10.3"
   }
 }
