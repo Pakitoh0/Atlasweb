@@ -67,6 +67,13 @@ test("los enlaces del menú llevan a secciones que existen", async ({
   for (const href of hrefs) await expect(page.locator(href!)).toHaveCount(1);
 });
 
+test("las novedades cuentan los temas y los añadidos", async ({ page }) => {
+  await page.goto("./");
+  const news = page.locator("#novedades");
+  await expect(news).toContainText("1.0.3");
+  await expect(news.locator(".step")).toHaveCount(4);
+});
+
 test("la galería avanza con el botón siguiente", async ({ page }) => {
   await page.goto("./");
   const gal = page.locator("#gal");
