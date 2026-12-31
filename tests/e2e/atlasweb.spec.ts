@@ -91,6 +91,13 @@ test("los enlaces del menú llevan a secciones que existen", async ({
   for (const href of hrefs) await expect(page.locator(href!)).toHaveCount(1);
 });
 
+test("las novedades cuentan los temas y los añadidos", async ({ page }) => {
+  await page.goto("./");
+  const news = page.locator("#novedades");
+  await expect(news).toContainText("1.0.3");
+  await expect(news.locator(".news").first().locator("dt")).toHaveCount(4);
+});
+
 // El QR se oculta en móvil, así que solo se miran las visibles
 test("las imágenes cargan", async ({ page }) => {
   await page.goto("./");

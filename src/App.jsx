@@ -252,6 +252,24 @@ const features = [
     "Ordena tus notas en carpetas de colores y marca tus favoritas. Si borras algo sin querer, búscalo en la papelera.",
   ],
 ];
+const latest = [
+  [
+    "Ocho temas",
+    "Predeterminado, Focus, Nórdico, Terminal, Plano, Teorema, Estudio y Manuscrito. Cambian los colores, las formas y el sitio de la barra, en claro y en oscuro.",
+  ],
+  [
+    "15 añadidos",
+    "Maquetar la nota, tablas que se calculan, comprobar los pasos de un desarrollo, reacciones químicas, código, regla a escala o probar bocetos de pantallas. Los pones o quitas cuando quieras.",
+  ],
+  [
+    "Fórmulas en tus notas",
+    "Rodea una fórmula escrita a mano y pásala a LaTeX, o sácala de un PDF. Hay que importar antes el modelo de fórmulas.",
+  ],
+  [
+    "Barra y subrayador",
+    "La barra se ajusta del 70 al 120 % y el subrayador tiene transparencia del 1 al 10.",
+  ],
+];
 const news = [
   [
     "Repaso con cinta",
@@ -293,7 +311,7 @@ const faq = [
   ],
   [
     "¿Puede pasar mi letra a texto?",
-    "Sí, en la pizarra: convierte una línea escrita a mano en texto y una fórmula en LaTeX, sin conexión. Necesitas una tablet ARM de 64 bits e importar antes los modelos, que se descargan aparte: unos 8 MB para el texto y 320 MB para las fórmulas. A veces se equivoca, así que revisa el resultado antes de aplicarlo.",
+    "Sí, sin conexión. En la pizarra, una línea escrita a mano pasa a texto. Las fórmulas pasan a LaTeX, también en tus notas desde la 1.0.3. Necesitas una tablet ARM de 64 bits e importar antes los modelos, que se descargan aparte: unos 8 MB para el texto y 320 MB para las fórmulas. A veces se equivoca, así que revisa el resultado antes de aplicarlo.",
   ],
 ];
 const steps = [
@@ -335,6 +353,17 @@ const Questions = ({ items }) =>
       <p>{a}</p>
     </details>
   ));
+
+const News = ({ items }) => (
+  <dl className="news">
+    {items.map(([title, description]) => (
+      <div key={title}>
+        <dt>{title}</dt>
+        <dd>{description}</dd>
+      </div>
+    ))}
+  </dl>
+);
 
 export default function App() {
   const [drawing, setDrawing] = useState(false);
@@ -437,16 +466,35 @@ export default function App() {
         </section>
         <section id="novedades" className="content">
           <h2>
-            Lo nuevo en <em>la 1.0.2</em>
+            Lo nuevo en <em>la 1.0.3</em>
           </h2>
-          <dl className="news">
-            {news.map(([title, description]) => (
-              <div key={title}>
-                <dt>{title}</dt>
-                <dd>{description}</dd>
-              </div>
-            ))}
-          </dl>
+          <p>
+            Una capa de personalización: la app se adapta a lo que estudias.
+          </p>
+          <div className="shots">
+            <img
+              src="./img/novedades-temas.jpg"
+              width="660"
+              height="800"
+              loading="lazy"
+              alt="Pantalla para elegir tema, con una muestra de cada uno"
+            />
+            <img
+              src="./img/novedades-anadidos.jpg"
+              width="660"
+              height="800"
+              loading="lazy"
+              alt="Lista de añadidos en Ajustes, cada uno con su interruptor"
+            />
+          </div>
+          <News items={latest} />
+          <h3 className="before">También desde la 1.0.2</h3>
+          <News items={news} />
+          <p className="all">
+            <a href="https://github.com/Pakitoh0/Atlasnotes/releases">
+              Cambios de todas las versiones
+            </a>
+          </p>
         </section>
         <section id="instalar" className="content">
           <h2>
