@@ -98,6 +98,10 @@ const required = [
   "ops/maintenance.html",
   "src/index.html",
   "src/404.html",
+  "src/App.jsx",
+  "src/main.jsx",
+  "src/prerender.jsx",
+  "config/vite.config.mjs",
   "tools/build.mjs",
   "tools/check-links.mjs",
   "tools/check-size.mjs",
@@ -131,7 +135,7 @@ const secretPatterns = [
   [/\bAIza[0-9A-Za-z_-]{35}\b/, "clave de Google API"],
 ];
 const textExt =
-  /\.(ts|mjs|js|json|ya?ml|md|html|css|txt|svg|xml)$|(^|\/)\.gitignore$/;
+  /\.(ts|mjs|js|jsx|json|ya?ml|md|html|css|txt|svg|xml)$|(^|\/)\.gitignore$/;
 for (const file of tracked) {
   if (!textExt.test(file) || !existsSync(file) || file === "pnpm-lock.yaml")
     continue;
