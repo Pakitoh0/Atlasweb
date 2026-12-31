@@ -238,6 +238,18 @@
         outline: 3px solid var(--hi);
         outline-offset: 3px;
       }
+      @media (min-width: 761px) and (max-width: 1120px) {
+        nav .links {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 0 14px;
+          font-size: 14px;
+        }
+        nav .logo svg,
+        nav .btn {
+          flex-shrink: 0;
+        }
+      }
       @media (max-width: 760px) {
         nav .links {
           display: none;
@@ -901,6 +913,28 @@
         }
       }
 
+      /* novedades */
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 420px));
+        gap: 16px 24px;
+        margin-top: 36px;
+      }
+      .shots img {
+        height: auto;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      @media (max-width: 560px) {
+        .shots {
+          grid-template-columns: 1fr;
+        }
+      }
+      #novedades .lead {
+        margin-top: 12px;
+        max-width: 60ch;
+      }
+
       /* install */
       .steps {
         display: grid;
@@ -1067,7 +1101,7 @@
           ><a href="#privacidad">Privacidad</a
           ><a href="#sincronizacion">Compatibilidad</a
           ><a href="#tablets">Tablets</a><a href="#dual">Dual</a
-          ><a href="#instalar">Instalar</a>
+          ><a href="#novedades">Novedades</a><a href="#instalar">Instalar</a>
         </div>
         <a
           class="btn"
@@ -1097,7 +1131,7 @@
             >
           </div>
           <div class="meta">
-            Versión 1.0 · Android 8.0 o posterior · Gratis y de código abierto
+            Versión 1.0.3 · Android 8.0 o posterior · Gratis y de código abierto
             (MIT)
           </div>
         </div>
@@ -1604,6 +1638,68 @@
       </div>
     </section>
 
+    <section class="band" id="novedades" style="padding-bottom: 0">
+      <div class="in">
+        <h2>Novedades de la 1.0.3</h2>
+        <p class="lead">
+          Una capa de personalización: la app se adapta a lo que estudias.
+        </p>
+        <div class="shots">
+          <img
+            src="img/novedades-temas.jpg"
+            width="660"
+            height="800"
+            alt="Pantalla para elegir tema, con una muestra de cada uno"
+            loading="lazy"
+          />
+          <img
+            src="img/novedades-anadidos.jpg"
+            width="660"
+            height="800"
+            alt="Lista de añadidos en Ajustes, cada uno con su interruptor"
+            loading="lazy"
+          />
+        </div>
+        <div class="steps">
+          <div class="step">
+            <h3>Ocho temas</h3>
+            <p>
+              Predeterminado, Focus, Nórdico, Terminal, Plano, Teorema, Estudio
+              y Manuscrito. Cambian los colores, las formas y el sitio de la
+              barra, en claro y en oscuro.
+            </p>
+          </div>
+          <div class="step">
+            <h3>15 añadidos</h3>
+            <p>
+              Maquetar la nota, tablas que se calculan, comprobar los pasos de
+              un desarrollo, reacciones químicas, código, regla a escala o
+              probar bocetos de pantallas. Los pones o quitas cuando quieras.
+            </p>
+          </div>
+          <div class="step">
+            <h3>Fórmulas en tus notas</h3>
+            <p>
+              Rodea una fórmula escrita a mano y pásala a LaTeX, o sácala de un
+              PDF. Hay que importar antes el modelo de fórmulas.
+            </p>
+          </div>
+          <div class="step">
+            <h3>Barra y subrayador</h3>
+            <p>
+              La barra se ajusta del 70 al 120 % y el subrayador tiene
+              transparencia del 1 al 10.
+            </p>
+          </div>
+        </div>
+        <p>
+          <a href="https://github.com/Pakitoh0/Atlasnotes/releases"
+            >Cambios de todas las versiones</a
+          >
+        </p>
+      </div>
+    </section>
+
     <section class="band" id="instalar">
       <div class="in">
         <h2>Instálala en un minuto</h2>
@@ -1745,7 +1841,7 @@
         const feats = [
           [
             "Escribir",
-            "Pluma de ave, estilográfica, bolígrafo y grafito. Trazo continuo, discontinuo o punteado.",
+            "Pluma de ave, estilográfica y bolígrafo. Trazo continuo, discontinuo o punteado.",
             '<path class="d" d="M4 20c4-1 6-5 9-9l5-5 2 2-5 5c-4 3-8 5-9 9z"/><path d="M14 6l4 4"/>',
           ],
           [
@@ -1775,8 +1871,13 @@
           ],
           [
             "Organizar",
-            "Carpetas con color, favoritas, recientes, buscador y papelera.",
+            "Carpetas, etiquetas, enlaces entre notas, favoritas, buscador y papelera.",
             '<path class="d" d="M3 6h7l2 2h9v11H3z"/>',
+          ],
+          [
+            "Personalizar",
+            "Ocho temas y 15 añadidos que pones o quitas, y la barra a tu tamaño.",
+            '<path class="d" d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/>',
           ],
           [
             "Copia de seguridad",
